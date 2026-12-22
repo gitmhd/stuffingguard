@@ -44,6 +44,19 @@ describe("checkPassword", () => {
   });
 });
 
+describe("checkPassword with unusable data", () => {
+  it("is an error when the matching line is malformed", async () => {
+    mockFetch(`${OTHER}:3\r\n${SUFFIX}:oops`);
+    expect((await checkPassword("password")).status).toBe("error");
+  });
+
+  it("is an error, not a rejection, when the text can't be hashed", async () => {
+    const mock = mockFetch(`${OTHER}:3`);
+    expect((await checkPassword("\ud800")).status).toBe("error");
+    expect(mock).not.toHaveBeenCalled();
+  });
+});
+
 describe("checkEmail", () => {
   it("lists breaches", async () => {
     mockFetch(JSON.stringify({ breaches: [["Adobe", "Canva"]] }));

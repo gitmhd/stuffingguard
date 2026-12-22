@@ -87,7 +87,7 @@ function PositiveResult({ leak }: { leak: Leak }) {
             </div>
 
             <p className=" flex items-center gap-2 text-xs text-text mt-4 bg-red-950/20 border border-red-800/30 rounded-lg p-3">
-              <Lightbulb size={20} /> Change your password immediately and
+              <Lightbulb className="shrink-0" size={20} /> Change your password immediately and
               enable two-factor authentication (2FA) on all affected accounts.
             </p>
           </div>

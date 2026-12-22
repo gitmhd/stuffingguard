@@ -35,6 +35,8 @@ function SearchPart() {
     const value = mode === "email" ? inputValue.trim() : inputValue;
     if (!value) return;
     if (mode === "email" && !isEmail(value)) {
+      // Don't leave an earlier "All Clear" next to an address we didn't check.
+      setLeak(null);
       setFormError("Enter a valid email address.");
       return;
     }

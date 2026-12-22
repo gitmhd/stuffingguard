@@ -56,11 +56,12 @@ export async function checkEmail(email: string): Promise<LeakResult> {
  * SHA-1 hash leave the browser; the match happens locally.
  */
 export async function checkPassword(password: string): Promise<LeakResult> {
-  const hash = SHA1(password).toString().toUpperCase();
-  const prefix = hash.slice(0, 5);
-  const suffix = hash.slice(5);
-
   try {
+    // Hashing throws on malformed Unicode, so it belongs inside the try.
+    const hash = SHA1(password).toString().toUpperCase();
+    const prefix = hash.slice(0, 5);
+    const suffix = hash.slice(5);
+
     const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`, {
       // Pads responses so their size doesn't hint at which prefix was asked for.
       headers: { "Add-Padding": "true" },
@@ -70,7 +71,9 @@ export async function checkPassword(password: string): Promise<LeakResult> {
 
     const lines = (await res.text()).trim().split(/\r?\n/);
     // Guards against a 200 that isn't a hash list, such as a captive portal.
-    if (!/^[0-9A-F]{35}:\d+$/.test(lines[0])) return failure();
+    if (!lines.every((line) => /^[0-9A-F]{35}:\d+$/.test(line))) {
+      return failure();
+    }
 
     const match = lines.find((line) => line.startsWith(`${suffix}:`));
     const count = match ? Number(match.split(":")[1]) : 0;

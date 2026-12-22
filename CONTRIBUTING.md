@@ -11,7 +11,9 @@ You need Node.js 22.12 or newer.
 
    ```bash
    git clone https://github.com/<your-username>/stuffingguard.git
-   cd stuffingguard/frontend
+   cd stuffingguard
+   git remote add upstream https://github.com/gitmhd/stuffingguard.git
+   cd frontend
    npm ci
    npm run dev
    ```
@@ -22,7 +24,13 @@ No API keys are needed.
 
 ## Make a change
 
-1. Create a branch from `dev`: `git checkout -b fix/short-description origin/dev`
+1. Create a branch from the latest `dev`:
+
+   ```bash
+   git fetch upstream dev
+   git checkout --no-track -b fix/short-description upstream/dev
+   ```
+
 2. Make the change. Add a test if it touches `app/utils/leakCheck.ts`.
 3. Run the same checks as CI:
 

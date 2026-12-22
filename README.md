@@ -48,7 +48,7 @@ In a world of data breaches, checking your security shouldn't require giving up 
 
 - **🔒 Privacy-First**: We never store or log your searches - every search is ephemeral
 - **🔐 K-Anonymity Protection**: Password checks use k-anonymity hashing - only the first 5 characters of the hash are sent
-- **� Client-Side Processing**: Queries are processed locally in your browser when possible
+- **� Client-Side Processing**: Checks run in your browser and go straight to the breach databases, not through our server
 - **�📊 Real-Time Breach Data**: Check against known data breaches
 - **🎨 Modern UI**: Clean, responsive design built with Next.js and Tailwind CSS
 - **⚡ Fast & Lightweight**: Optimized for performance
@@ -57,7 +57,7 @@ In a world of data breaches, checking your security shouldn't require giving up 
 - **🛡️ Security Tips**: Educational content about online security best practices
 - **🔓 No Tracking**: No cookies, no IP logging, no third-party analytics
 - **🏠 Self-Hostable**: Deploy your own instance for complete control
-- **🔍 External Breach Databases**: Queries [Have I Been Pwned](https://haveibeenpwned.com/) for passwords and [XposedOrNot](https://xposedornot.com/) for emails with privacy protection
+- **🔍 External Breach Databases**: Queries [Have I Been Pwned](https://haveibeenpwned.com/) for passwords and [XposedOrNot](https://xposedornot.com/) for emails (the full address is sent)
 
 ---
 
@@ -76,6 +76,7 @@ In a world of data breaches, checking your security shouldn't require giving up 
 ### Development Tools
 
 - **ESLint 9** - Code linting
+- **Vitest 5** - Unit tests
 - **PostCSS** - CSS processing
 - **TypeScript** - Static type checking
 
@@ -155,6 +156,7 @@ StuffingGuard/
 ├── frontend/                    # Frontend Next.js application
 │   ├── app/                    # Next.js App Router directory
 │   │   ├── components/         # React components
+│   │   │   ├── ErrorResult.tsx
 │   │   │   ├── MainFooter.tsx
 │   │   │   ├── NegativeResult.tsx
 │   │   │   ├── PositiveResult.tsx
@@ -220,12 +222,11 @@ StuffingGuard uses privacy-preserving techniques to check if your credentials ha
 ### Email Checking
 
 1. Your browser sends the full email address to the **[XposedOrNot](https://xposedornot.com/)** API
-2. If the service is unavailable, you see an error rather than a false "All Clear"
-3. Results show which breaches (if any) your email appeared in
-4. We do not store or log your email searches
-5. The search is ephemeral - no trace remains on our systems
+2. Results show which breaches (if any) your email appeared in
+3. We do not store or log your email searches
+4. The search is ephemeral - no trace remains on our systems
 
-This approach ensures **maximum privacy** while still providing **accurate breach information** from trusted sources.
+If either check fails, you see an error, never an "All Clear".
 
 ---
 
@@ -240,7 +241,7 @@ This approach ensures **maximum privacy** while still providing **accurate breac
 - ⚠️ **Email checks use a third party**: The address you enter is sent to XposedOrNot to look it up
 - ✅ **HTTPS encryption**: All connections use HTTPS encryption
 - ✅ **K-Anonymity**: Password checks use partial hash matching (only first 5 characters of hash sent)
-- ✅ **Client-side hashing**: Passwords are hashed in your browser using SHA-1 before transmission
+- ✅ **Client-side hashing**: Passwords are hashed in your browser using SHA-1; neither the password nor its full hash is sent
 - ✅ **Open source**: Our entire codebase is publicly available for audit
 - ✅ **Ephemeral searches**: Every search is ephemeral and leaves no trace on our systems
 
@@ -255,7 +256,7 @@ StuffingGuard queries the following external breach databases to provide accurat
 - **[Have I Been Pwned (HIBP)](https://haveibeenpwned.com/)** - For password breach checking using k-anonymity
 - **[XposedOrNot](https://xposedornot.com/)** - For email breach checking
 
-These services have their own privacy policies that we recommend you review. We implement privacy-preserving techniques like k-anonymity to minimize data exposure even to these services.
+These services have their own privacy policies that we recommend you review. K-anonymity limits what a password check reveals; email checks have no such protection.
 
 For complete privacy details, see our [Privacy Policy](https://stuffingguard.vercel.app/privacy) (last updated: December 22, 2026) and [About Page](https://stuffingguard.vercel.app/about).
 

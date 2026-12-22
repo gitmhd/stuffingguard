@@ -137,9 +137,10 @@ function About() {
                 Unlike other services that require an account or email signup
                 just to run a check, StuffingGuard is stateless. We do not
                 store, log, or even see your full data. You enter, you check,
-                you leave.{" "}
+                you leave. Email checks do send the address to XposedOrNot, which
+                looks it up.{" "}
                 <strong className="text-light">
-                  No footprints left behind.
+                  No footprints left with us.
                 </strong>
               </p>
             </div>

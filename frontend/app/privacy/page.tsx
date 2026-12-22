@@ -20,7 +20,7 @@ function Privacy() {
           <h1 className="text-4xl md:text-5xl text-light font-extrabold mb-4 tracking-[-0.043em]">
             Privacy Policy
           </h1>
-          <p className="text-text text-lg">Last updated: November 22, 2025</p>
+          <p className="text-text text-lg">Last updated: December 22, 2026</p>
         </div>
 
         {/* Content */}
@@ -62,8 +62,9 @@ function Privacy() {
                 for tracking purposes
               </li>
               <li>
-                We <strong className="text-light">do not share</strong> any data
-                with third parties
+                We <strong className="text-light">do not sell</strong> your data.
+                Email checks send the address to XposedOrNot, as described
+                below
               </li>
             </ul>
           </section>
@@ -78,15 +79,17 @@ function Privacy() {
             </p>
             <ol className="list-decimal list-inside space-y-2 ml-4">
               <li>
-                Your query is processed locally in your browser when possible
+                For email checks, your browser sends the full address to
+                XposedOrNot
               </li>
               <li>
-                For password checks, we use a hashing algorithm (SHA-1) to
-                secure your password before sending it
+                For password checks, your browser hashes the password locally
+                with SHA-1. The password and its full hash are never sent
               </li>
               <li>
-                Only a partial hash (k-anonymity model) is sent to check against
-                breach databases
+                Only the first 5 characters of that hash are sent to Have I Been
+                Pwned (k-anonymity model), and your browser looks for a match in
+                the list it returns
               </li>
               <li>The results are displayed directly to you</li>
               <li>No record of your search is kept after you close the page</li>
@@ -144,13 +147,14 @@ function Privacy() {
                 >
                   XposedOrNot
                 </a>{" "}
-                - For email breach checking
+                - For email breach checking. Your full email address is sent to
+                this service
               </li>
             </ul>
             <p>
               These services have their own privacy policies that we recommend
-              you review. We implement privacy-preserving techniques like
-              k-anonymity to minimize data exposure even to these services.
+              you review. K-anonymity limits what a password check reveals;
+              email checks have no such protection.
             </p>
           </section>
 
@@ -165,9 +169,10 @@ function Privacy() {
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4 mt-3">
               <li>All connections use HTTPS encryption</li>
-              <li>Password queries are hashed before transmission</li>
+              <li>
+                Only the first 5 characters of a password&apos;s hash are sent
+              </li>
               <li>No server-side logging or storage of search queries</li>
-              <li>Regular security audits of our open-source code</li>
             </ul>
           </section>
 

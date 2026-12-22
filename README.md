@@ -6,8 +6,8 @@
   **Your Open-Source Tool to Check for Email or Password Leaks**
   
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-  [![Next.js](https://img.shields.io/badge/Next.js-16.0-black)](https://nextjs.org/)
-  [![React](https://img.shields.io/badge/React-19.2-blue)](https://react.dev/)
+  [![Next.js](https://img.shields.io/badge/Next.js-16.5-black)](https://nextjs.org/)
+  [![React](https://img.shields.io/badge/React-19.3-blue)](https://react.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://www.typescriptlang.org/)
 </div>
 
@@ -65,8 +65,8 @@ In a world of data breaches, checking your security shouldn't require giving up 
 
 ### Frontend
 
-- **[Next.js 16.0.3](https://nextjs.org/)** - React framework with App Router
-- **[React 19.2.0](https://react.dev/)** - UI library
+- **[Next.js 16.5](https://nextjs.org/)** - React framework with App Router
+- **[React 19.3](https://react.dev/)** - UI library
 - **[TypeScript 5.x](https://www.typescriptlang.org/)** - Type-safe development
 - **[Tailwind CSS 4](https://tailwindcss.com/)** - Utility-first styling
 - **[Zustand 5.0](https://zustand-demo.pmnd.rs/)** - State management
@@ -87,7 +87,7 @@ In a world of data breaches, checking your security shouldn't require giving up 
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js** (v18.x or higher recommended)
+- **Node.js** (v22.12 or higher)
 - **npm** (v9.x or higher) or **yarn** or **pnpm**
 - **Git** for version control
 
@@ -164,7 +164,7 @@ StuffingGuard/
 │   │   ├── store/             # Zustand state management
 │   │   │   └── useLeakStore.tsx
 │   │   ├── utils/             # Utility functions
-│   │   │   └── call.ts        # API call helper
+│   │   │   └── leakCheck.ts   # Breach checks (with tests)
 │   │   ├── about/             # About page
 │   │   │   └── page.tsx
 │   │   ├── privacy/           # Privacy policy page
@@ -200,6 +200,7 @@ All scripts should be run from the `frontend/` directory:
 | `npm run build` | Create an optimized production build               |
 | `npm start`     | Start the production server (requires build first) |
 | `npm run lint`  | Run ESLint to check for code issues                |
+| `npm test`      | Run the unit tests                                 |
 
 ---
 
@@ -210,17 +211,16 @@ StuffingGuard uses privacy-preserving techniques to check if your credentials ha
 ### Password Checking (K-Anonymity)
 
 1. Your password is hashed locally in your browser using **SHA-1**
-2. Only the **first 5 characters** of the hash are sent to the server (k-anonymity model)
-3. The server queries **[Have I Been Pwned (HIBP)](https://haveibeenpwned.com/)** API with the partial hash
-4. HIBP returns all hashes that start with those 5 characters
-5. Your browser checks locally if your full hash is in the results
-6. Your actual password **never leaves your device**
-7. No record of your search is kept after you close the page
+2. Only the **first 5 characters** of the hash are sent from your browser to **[Have I Been Pwned (HIBP)](https://haveibeenpwned.com/)** (k-anonymity model)
+3. HIBP returns all hashes that start with those 5 characters
+4. Your browser checks locally if your full hash is in the results
+5. Your actual password **never leaves your device**
+6. No record of your search is kept after you close the page
 
 ### Email Checking
 
-1. Your email query is processed to check against breach databases
-2. Queries **[XposedOrNot](https://xposedornot.com/)** API to check for known breaches
+1. Your browser sends the full email address to the **[XposedOrNot](https://xposedornot.com/)** API
+2. If the service is unavailable, you see an error rather than a false "All Clear"
 3. Results show which breaches (if any) your email appeared in
 4. We do not store or log your email searches
 5. The search is ephemeral - no trace remains on our systems
@@ -237,17 +237,16 @@ This approach ensures **maximum privacy** while still providing **accurate breac
 - ✅ **No logging**: Your queries are not logged anywhere
 - ✅ **No tracking**: We don't track your IP address or browsing activity
 - ✅ **No cookies**: We don't use cookies for tracking purposes
-- ✅ **No third-party sharing**: We never share any data with third parties
+- ⚠️ **Email checks use a third party**: The address you enter is sent to XposedOrNot to look it up
 - ✅ **HTTPS encryption**: All connections use HTTPS encryption
 - ✅ **K-Anonymity**: Password checks use partial hash matching (only first 5 characters of hash sent)
 - ✅ **Client-side hashing**: Passwords are hashed in your browser using SHA-1 before transmission
 - ✅ **Open source**: Our entire codebase is publicly available for audit
-- ✅ **Regular security audits**: Open-source code allows community security reviews
 - ✅ **Ephemeral searches**: Every search is ephemeral and leaves no trace on our systems
 
 ### Self-Hosting
 
-For maximum privacy and control, you can host StuffingGuard on your own infrastructure. This gives you complete control over your data and eliminates any dependency on external services. See the [Installation](#installation) section for setup instructions.
+For maximum privacy and control, you can host StuffingGuard on your own infrastructure. This gives you complete control over your data. Checks still query the external services below. See the [Installation](#installation) section for setup instructions.
 
 ### Third-Party Services
 
@@ -258,7 +257,7 @@ StuffingGuard queries the following external breach databases to provide accurat
 
 These services have their own privacy policies that we recommend you review. We implement privacy-preserving techniques like k-anonymity to minimize data exposure even to these services.
 
-For complete privacy details, see our [Privacy Policy](https://stuffingguard.vercel.app/privacy) (last updated: November 22, 2025) and [About Page](https://stuffingguard.vercel.app/about).
+For complete privacy details, see our [Privacy Policy](https://stuffingguard.vercel.app/privacy) (last updated: December 22, 2026) and [About Page](https://stuffingguard.vercel.app/about).
 
 ---
 
@@ -266,51 +265,7 @@ For complete privacy details, see our [Privacy Policy](https://stuffingguard.ver
 
 We welcome contributions from the community! Whether it's bug fixes, new features, documentation improvements, or suggestions, your input is valuable.
 
-### How to Contribute
-
-1. **Fork the repository**
-
-   ```bash
-   git clone https://github.com/gitmhd/stuffingguard.git
-   ```
-
-2. **Create a feature branch**
-
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-
-3. **Make your changes**
-
-   - Write clean, maintainable code
-   - Follow the existing code style
-   - Add comments where necessary
-   - Test your changes thoroughly
-
-4. **Commit your changes**
-
-   ```bash
-   git commit -m "Add: your feature description"
-   ```
-
-   Use conventional commit messages:
-
-   - `Add:` for new features
-   - `Fix:` for bug fixes
-   - `Update:` for updates to existing features
-   - `Remove:` for removed features
-   - `Docs:` for documentation changes
-
-5. **Push to your fork**
-
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-
-6. **Open a Pull Request**
-   - Provide a clear description of your changes
-   - Reference any related issues
-   - Ensure all tests pass
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and how to open a pull request.
 
 ### Ticketing Guidelines
 

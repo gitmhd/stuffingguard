@@ -20,7 +20,7 @@ function Privacy() {
           <h1 className="text-4xl md:text-5xl text-light font-extrabold mb-4 tracking-[-0.043em]">
             Privacy Policy
           </h1>
-          <p className="text-text text-lg">Last updated: November 22, 2025</p>
+          <p className="text-text text-lg">Last updated: December 22, 2026</p>
         </div>
 
         {/* Content */}
@@ -62,8 +62,9 @@ function Privacy() {
                 for tracking purposes
               </li>
               <li>
-                We <strong className="text-light">do not share</strong> any data
-                with third parties
+                We <strong className="text-light">do not sell</strong> your data.
+                Email checks send the address to XposedOrNot, as described
+                below
               </li>
             </ul>
           </section>
@@ -144,7 +145,8 @@ function Privacy() {
                 >
                   XposedOrNot
                 </a>{" "}
-                - For email breach checking
+                - For email breach checking. Your full email address is sent to
+                this service
               </li>
             </ul>
             <p>
@@ -167,7 +169,6 @@ function Privacy() {
               <li>All connections use HTTPS encryption</li>
               <li>Password queries are hashed before transmission</li>
               <li>No server-side logging or storage of search queries</li>
-              <li>Regular security audits of our open-source code</li>
             </ul>
           </section>
 

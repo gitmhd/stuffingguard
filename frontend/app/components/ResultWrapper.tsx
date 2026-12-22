@@ -1,6 +1,7 @@
 "use client";
 
 import { useLeakStore } from "../store/useLeakStore";
+import ErrorResult from "./ErrorResult";
 import NegativeResult from "./NegativeResult";
 import PositiveResult from "./PositiveResult";
 
@@ -38,11 +39,13 @@ function ResultWrapper() {
         </div>
       )}
 
-      {/* When leak data indicates no breaches */}
-      {leak && leak.clear && <NegativeResult />}
-
-      {/* When leak data indicates breaches found */}
-      {leak && !leak.clear && <PositiveResult leak={leak} />}
+      <div aria-live="polite">
+        {leak?.status === "clear" && <NegativeResult />}
+        {leak?.status === "error" && <ErrorResult message={leak.message} />}
+        {(leak?.status === "email" || leak?.status === "password") && (
+          <PositiveResult leak={leak} />
+        )}
+      </div>
     </>
   );
 }

@@ -1,15 +1,9 @@
 import { AlertCircle, Lightbulb } from "lucide-react";
+import type { LeakResult } from "../utils/leakCheck";
 
-interface LeakData {
-  type?: string;
-  breaches?: string[];
-  pw_count?: number;
-}
+type Leak = Extract<LeakResult, { status: "email" | "password" }>;
 
-function PositiveResult({ leak }: { leak: LeakData }) {
-  const isEmail = leak.type === "email";
-  const isPassword = leak.type === "password";
-
+function PositiveResult({ leak }: { leak: Leak }) {
   return (
     <div className="positive-result bg-red-950/20 border border-red-800/50 rounded-2xl p-6">
       <div className="flex flex-col items-center text-center">
@@ -32,30 +26,30 @@ function PositiveResult({ leak }: { leak: LeakData }) {
 
         {/* Title */}
         <h2 className="text-2xl font-bold text-white mb-2">
-          {isEmail ? "Email Compromised!" : "Password Exposed!"}
+          {leak.status === "email" ? "Email Compromised!" : "Password Exposed!"}
         </h2>
 
         {/* Password Count */}
-        {isPassword && leak.pw_count && (
+        {leak.status === "password" && (
           <div className="mb-4">
             <p className="text-text mb-2">
               This password has been seen in data breaches
             </p>
             <div className="inline-flex items-center gap-2 bg-red-900/30 border border-red-700/50 rounded-lg px-4 py-2">
               <span className="text-3xl font-bold text-red-400">
-                {leak.pw_count.toLocaleString()}
+                {leak.count.toLocaleString()}
               </span>
               <span className="text-sm text-text">times</span>
             </div>
-            <p className="text-xs text-text mt-3 max-w-md flex items-startline">
-              <AlertCircle /> This password should never be used. Change it
+            <p className="text-xs text-text mt-3 max-w-md flex items-start gap-2">
+              <AlertCircle className="shrink-0" size={16} /> This password should never be used. Change it
               immediately on all accounts where you&apos;ve used it.
             </p>
           </div>
         )}
 
         {/* Email Breaches List */}
-        {isEmail && leak.breaches && leak.breaches.length > 0 && (
+        {leak.status === "email" && (
           <div className="w-full mt-2">
             <p className="text-text mb-4">
               Found in{" "}

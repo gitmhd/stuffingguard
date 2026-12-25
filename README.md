@@ -347,7 +347,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 ```
 MIT License
 
-Copyright (c) 2025 Mouhammad Albissaty Saleh
+Copyright (c) 2025 Elminwal LLC
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -386,5 +386,5 @@ If you find StuffingGuard useful, please consider:
 
 <div align="center">
   <p><strong>Built with ❤️ for a more secure and private web</strong></p>
-  <p>© 2025 StuffingGuard. All rights reserved.</p>
+  <p>© 2025 Elminwal LLC. Released under the MIT License.</p>
 </div>
